@@ -1,0 +1,325 @@
+/* ══════════════════════════════════════════════════════════════════════
+   File Explorer — Enterprise Theme
+   ══════════════════════════════════════════════════════════════════════ */
+
+.fe-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+.fe-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 8px;
+  border-bottom: 1px solid var(--ide-border);
+}
+
+.fe-header__title {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ide-text-secondary);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.fe-header__actions {
+  display: flex;
+  gap: 2px;
+}
+
+.fe-header__btn {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--ide-text-muted);
+  cursor: pointer;
+  border-radius: var(--ide-radius-sm);
+  transition: all var(--ide-transition-fast);
+}
+
+.fe-header__btn:hover {
+  color: var(--ide-text-primary);
+  background: var(--ide-bg-hover);
+}
+
+/* ── Workspace Selector ───────────────────────────────────────────────── */
+
+.fe-workspace-selector {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--ide-border-subtle);
+  background: rgba(99, 140, 255, 0.02);
+}
+
+.fe-workspace-selector__btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  background: var(--ide-bg-3);
+  border: 1px solid var(--ide-border);
+  border-radius: var(--ide-radius-md);
+  color: var(--ide-text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: all var(--ide-transition);
+}
+
+.fe-workspace-selector__btn:hover {
+  background: var(--ide-accent-bg);
+  border-color: rgba(99, 140, 255, 0.3);
+}
+
+.fe-workspace-selector__name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.fe-workspace-selector__change-icon {
+  flex-shrink: 0;
+  color: var(--ide-text-disabled);
+  transition: color var(--ide-transition);
+}
+
+.fe-workspace-selector__btn:hover .fe-workspace-selector__change-icon {
+  color: var(--ide-accent);
+}
+
+.fe-workspace-selector__path {
+  display: block;
+  padding: 4px 10px 0;
+  font-size: 10px;
+  color: var(--ide-text-disabled);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--ide-font-mono);
+}
+
+/* ── Tree ─────────────────────────────────────────────────────────────── */
+
+.fe-tree {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 0;
+}
+
+.fe-tree::-webkit-scrollbar {
+  width: 6px;
+}
+
+.fe-tree::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.fe-tree::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+}
+
+.fe-tree::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.fe-tree-item {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  padding-right: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.06s;
+  gap: 4px;
+  border-left: 2px solid transparent;
+}
+
+.fe-tree-item:hover {
+  background: var(--ide-bg-hover);
+}
+
+.fe-tree-item--active {
+  background: var(--ide-accent-bg) !important;
+  border-left-color: var(--ide-accent);
+}
+
+.fe-tree-chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--ide-text-muted);
+  flex-shrink: 0;
+}
+
+.fe-tree-chevron--open {
+  transform: rotate(90deg);
+}
+
+.fe-tree-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.fe-tree-name {
+  font-size: 13px;
+  color: var(--ide-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fe-tree-item--dir .fe-tree-name {
+  color: var(--ide-text-primary);
+  font-weight: 500;
+}
+
+.fe-tree-item--active .fe-tree-name {
+  color: var(--ide-text-primary);
+}
+
+/* ── Git Status Badges ────────────────────────────────────────────────── */
+
+.fe-git-badge {
+  font-size: 10px;
+  font-weight: 700;
+  margin-left: auto;
+  padding: 0 5px;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.fe-git-badge--modified { color: #e8ab4a; background: rgba(232, 171, 74, 0.1); }
+.fe-git-badge--added { color: var(--ide-success); background: rgba(74, 222, 128, 0.1); }
+.fe-git-badge--deleted { color: var(--ide-error); background: rgba(248, 113, 113, 0.1); }
+.fe-git-badge--renamed { color: var(--ide-info); background: rgba(96, 165, 250, 0.1); }
+.fe-git-badge--untracked { color: var(--ide-success); background: rgba(74, 222, 128, 0.1); }
+
+/* ── Context Menu ─────────────────────────────────────────────────────── */
+
+.fe-context-menu {
+  position: fixed;
+  z-index: 10000;
+  background: var(--ide-bg-2);
+  border: 1px solid var(--ide-border);
+  border-radius: var(--ide-radius-md);
+  padding: 5px 0;
+  min-width: 180px;
+  box-shadow: var(--ide-shadow-lg);
+  animation: fe-ctx-in 0.1s ease-out;
+}
+
+@keyframes fe-ctx-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.fe-context-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 16px;
+  background: none;
+  border: none;
+  color: var(--ide-text-primary);
+  text-align: left;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background var(--ide-transition-fast);
+}
+
+.fe-context-menu button:hover {
+  background: var(--ide-accent-bg);
+}
+
+.fe-context-menu__danger:hover {
+  background: rgba(248, 113, 113, 0.12) !important;
+  color: var(--ide-error) !important;
+}
+
+.fe-context-menu__divider {
+  height: 1px;
+  background: var(--ide-border);
+  margin: 4px 8px;
+}
+
+/* ── Inline Rename ────────────────────────────────────────────────────── */
+
+.fe-rename-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+}
+
+.fe-rename-form {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.fe-rename-input {
+  background: var(--ide-bg-3);
+  border: 1px solid var(--ide-accent);
+  color: var(--ide-text-primary);
+  padding: 5px 10px;
+  font-size: 13px;
+  border-radius: var(--ide-radius-sm);
+  outline: none;
+  min-width: 220px;
+  box-shadow: 0 0 0 3px rgba(99, 140, 255, 0.12);
+}
+
+/* ── New Item ─────────────────────────────────────────────────────────── */
+
+.fe-new-item {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  gap: 4px;
+}
+
+.fe-new-item__input {
+  flex: 1;
+  background: var(--ide-bg-3);
+  border: 1px solid var(--ide-accent);
+  color: var(--ide-text-primary);
+  padding: 2px 8px;
+  font-size: 13px;
+  outline: none;
+  border-radius: var(--ide-radius-sm);
+  height: 20px;
+  box-shadow: 0 0 0 2px rgba(99, 140, 255, 0.1);
+}
+
+/* ── Empty State ──────────────────────────────────────────────────────── */
+
+.fe-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100px;
+  color: var(--ide-text-muted);
+  font-size: 12px;
+}

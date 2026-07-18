@@ -1,0 +1,12 @@
+{
+  "name": "forgestudio-ide",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ForgeStudio IDE — Standalone web IDE with AI Copilot, Git, and Terminal",
+  "scripts": {
+    "dev": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "backend": "cd backend && python main.py",
+    "install:all": "cd frontend && npm install"
+  }
+}

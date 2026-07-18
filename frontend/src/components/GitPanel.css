@@ -1,0 +1,413 @@
+/* ══════════════════════════════════════════════════════════════════════
+   Git Panel — Enterprise Theme
+   ══════════════════════════════════════════════════════════════════════ */
+
+.gp-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  overflow: hidden;
+}
+
+.gp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 8px;
+  border-bottom: 1px solid var(--ide-border);
+}
+
+.gp-header__title {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ide-text-secondary);
+  letter-spacing: 1.2px;
+}
+
+.gp-header__actions {
+  display: flex;
+  gap: 4px;
+}
+
+.gp-header__btn {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--ide-text-muted);
+  cursor: pointer;
+  border-radius: var(--ide-radius-sm);
+  font-size: 14px;
+  transition: all var(--ide-transition-fast);
+}
+
+.gp-header__btn:hover { color: var(--ide-text-primary); background: var(--ide-bg-hover); }
+
+/* ── Messages ─────────────────────────────────────────────────────────── */
+
+.gp-msg {
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  animation: gp-fade 0.2s ease-out;
+}
+
+.gp-msg--success { background: rgba(74, 222, 128, 0.08); color: var(--ide-success); border-bottom: 1px solid rgba(74, 222, 128, 0.15); }
+.gp-msg--error { background: rgba(248, 113, 113, 0.08); color: var(--ide-error); border-bottom: 1px solid rgba(248, 113, 113, 0.15); }
+
+@keyframes gp-fade {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Branch Bar ───────────────────────────────────────────────────────── */
+
+.gp-branch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--ide-border);
+}
+
+.gp-branch-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--ide-bg-3);
+  border: 1px solid var(--ide-border);
+  color: var(--ide-text-primary);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--ide-transition);
+}
+
+.gp-branch-btn:hover { background: var(--ide-bg-4); border-color: var(--ide-text-muted); }
+
+.gp-remote-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.gp-sync-badge {
+  font-size: 11px;
+  color: var(--ide-text-secondary);
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+.gp-icon-btn {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--ide-text-muted);
+  cursor: pointer;
+  border-radius: var(--ide-radius-sm);
+  font-size: 14px;
+  transition: all var(--ide-transition-fast);
+}
+
+.gp-icon-btn:hover:not(:disabled) { color: var(--ide-text-primary); background: var(--ide-bg-hover); }
+.gp-icon-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* ── Branch Dropdown ──────────────────────────────────────────────────── */
+
+.gp-branch-dropdown {
+  border-bottom: 1px solid var(--ide-border);
+  max-height: 200px;
+  overflow-y: auto;
+  background: var(--ide-bg-1);
+}
+
+.gp-branch-dropdown__new {
+  display: flex;
+  gap: 4px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--ide-border-subtle);
+}
+
+.gp-branch-item {
+  display: block;
+  width: 100%;
+  padding: 5px 14px;
+  background: none;
+  border: none;
+  color: var(--ide-text-primary);
+  text-align: left;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background var(--ide-transition-fast);
+}
+
+.gp-branch-item:hover { background: var(--ide-accent-bg); }
+.gp-branch-item--current { color: var(--ide-success); cursor: default; font-weight: 600; }
+.gp-branch-item__tracking { color: var(--ide-text-muted); font-size: 11px; margin-left: 6px; }
+
+/* ── Scrollable Area ──────────────────────────────────────────────────── */
+
+.gp-scrollable {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.gp-scrollable::-webkit-scrollbar { width: 6px; }
+.gp-scrollable::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.08); border-radius: 3px; }
+
+/* ── Commit Section ───────────────────────────────────────────────────── */
+
+.gp-commit-section {
+  padding: 10px;
+  border-bottom: 1px solid var(--ide-border);
+}
+
+.gp-commit-input {
+  width: 100%;
+  background: var(--ide-bg-3);
+  border: 1px solid var(--ide-border);
+  color: var(--ide-text-primary);
+  padding: 8px 10px;
+  font-size: 12px;
+  border-radius: var(--ide-radius-md);
+  resize: none;
+  outline: none;
+  font-family: var(--ide-font);
+  box-sizing: border-box;
+  transition: border-color var(--ide-transition), box-shadow var(--ide-transition);
+}
+
+.gp-commit-input:focus { border-color: var(--ide-accent); box-shadow: 0 0 0 3px rgba(99, 140, 255, 0.1); }
+.gp-commit-input::placeholder { color: var(--ide-text-disabled); }
+
+.gp-commit-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────── */
+
+.gp-btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: var(--ide-radius-md);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--ide-transition);
+  white-space: nowrap;
+}
+
+.gp-btn--primary { background: var(--ide-accent); color: #ffffff; box-shadow: 0 1px 4px rgba(99, 140, 255, 0.15); }
+.gp-btn--primary:hover:not(:disabled) { background: var(--ide-accent-hover); box-shadow: 0 2px 8px rgba(99, 140, 255, 0.25); }
+.gp-btn--secondary { background: var(--ide-bg-3); color: var(--ide-text-secondary); border: 1px solid var(--ide-border); }
+.gp-btn--secondary:hover:not(:disabled) { background: var(--ide-bg-4); color: var(--ide-text-primary); }
+.gp-btn--full { flex: 1; }
+.gp-btn--sm { padding: 5px 10px; font-size: 11px; }
+.gp-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* ── Input ────────────────────────────────────────────────────────────── */
+
+.gp-input {
+  flex: 1;
+  background: var(--ide-bg-3);
+  border: 1px solid var(--ide-border);
+  color: var(--ide-text-primary);
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: var(--ide-radius-sm);
+  outline: none;
+  transition: border-color var(--ide-transition);
+}
+
+.gp-input:focus { border-color: var(--ide-accent); }
+.gp-input--sm { padding: 4px 8px; font-size: 11px; }
+
+/* ── File Sections ────────────────────────────────────────────────────── */
+
+.gp-section {
+  border-bottom: 1px solid var(--ide-border);
+}
+
+.gp-section__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ide-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.gp-section__header--clickable { cursor: pointer; }
+.gp-section__header--clickable:hover { background: var(--ide-bg-hover); }
+
+.gp-count {
+  background: var(--ide-bg-4);
+  color: var(--ide-text-secondary);
+  padding: 1px 7px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.gp-section__btn {
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--ide-text-muted);
+  cursor: pointer;
+  border-radius: var(--ide-radius-sm);
+  font-size: 14px;
+  transition: all var(--ide-transition-fast);
+}
+
+.gp-section__btn:hover { color: var(--ide-text-primary); background: var(--ide-bg-hover); }
+
+/* ── File Item ────────────────────────────────────────────────────────── */
+
+.gp-file {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 14px 3px 22px;
+  height: 24px;
+  transition: background 0.06s;
+}
+
+.gp-file:hover { background: var(--ide-bg-hover); }
+
+.gp-file__name {
+  flex: 1;
+  font-size: 13px;
+  color: var(--ide-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gp-file__name:hover { text-decoration: underline; color: var(--ide-text-primary); }
+
+.gp-file__badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 0 5px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.gp-file__badge--modified { color: #e8ab4a; background: rgba(232, 171, 74, 0.1); }
+.gp-file__badge--added { color: var(--ide-success); background: rgba(74, 222, 128, 0.1); }
+.gp-file__badge--deleted { color: var(--ide-error); background: rgba(248, 113, 113, 0.1); }
+.gp-file__badge--untracked { color: var(--ide-success); background: rgba(74, 222, 128, 0.1); }
+
+.gp-file__action {
+  width: 20px;
+  height: 20px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--ide-text-muted);
+  cursor: pointer;
+  border-radius: var(--ide-radius-sm);
+  font-size: 13px;
+  flex-shrink: 0;
+  transition: all var(--ide-transition-fast);
+}
+
+.gp-file:hover .gp-file__action { display: flex; }
+.gp-file__action:hover { color: var(--ide-text-primary); background: var(--ide-bg-hover); }
+
+/* ── Commit History ───────────────────────────────────────────────────── */
+
+.gp-history {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.gp-commit-item {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--ide-border);
+  cursor: default;
+  transition: background 0.06s;
+}
+
+.gp-commit-item:hover { background: var(--ide-bg-hover); }
+
+.gp-commit-item__msg {
+  font-size: 12px;
+  color: var(--ide-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+.gp-commit-item__meta {
+  display: flex;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--ide-text-muted);
+  margin-top: 3px;
+}
+
+/* ── Setup / Empty ────────────────────────────────────────────────────── */
+
+.gp-setup {
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gp-setup__text {
+  font-size: 13px;
+  color: var(--ide-text-muted);
+  margin: 0 0 8px;
+  line-height: 1.5;
+}
+
+.gp-clone-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gp-divider {
+  height: 1px;
+  background: var(--ide-border-subtle);
+  margin: 6px 0;
+}
+
+.gp-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  color: var(--ide-text-muted);
+  font-size: 12px;
+}
+
+.gp-empty--sm { padding: 14px; }
